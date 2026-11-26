@@ -39,24 +39,28 @@ FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcoestadocomprobante WHERE Codigo = 'D
 -- ============================================================
 
 INSERT INTO rcotipodocumento (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
-SELECT 'FAC', 'Factura', 1, 'SYSTEM', NOW()
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'FAC');
+SELECT 'FP', 'FACTURAS PROVEEDOR', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'FP');
 
 INSERT INTO rcotipodocumento (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
-SELECT 'NCR', 'Nota de Crédito', 1, 'SYSTEM', NOW()
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'NCR');
+SELECT 'VC', 'VALES DE CAJA', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'VC');
 
 INSERT INTO rcotipodocumento (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
-SELECT 'NDB', 'Nota de Débito', 1, 'SYSTEM', NOW()
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'NDB');
+SELECT 'PV', 'PROVISIONAL', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'PV');
 
 INSERT INTO rcotipodocumento (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
-SELECT 'LIQ', 'Liquidación de Compra', 1, 'SYSTEM', NOW()
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'LIQ');
+SELECT 'PT', 'PAGO A TRABAJADORES', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'PT');
 
 INSERT INTO rcotipodocumento (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
-SELECT 'REC', 'Recibo por Honorarios', 1, 'SYSTEM', NOW()
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'REC');
+SELECT 'RP', 'RECIBOS', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'RP');
+
+INSERT INTO rcotipodocumento (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
+SELECT 'DP', 'DEPOSITO BANCO', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotipodocumento WHERE Codigo = 'DP');
 
 -- ============================================================
 -- INSERTS CATÁLOGO — rcotiposunat
@@ -75,8 +79,8 @@ SELECT '08', 'Nota de Débito', 1, 'SYSTEM', NOW()
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = '08');
 
 INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
-SELECT '40', 'Recibo por Honorarios', 1, 'SYSTEM', NOW()
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = '40');
+SELECT '02', 'Recibo por Honorarios', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = '02');
 
 INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
 SELECT '03', 'Boleta de Venta', 1, 'SYSTEM', NOW()
@@ -87,16 +91,32 @@ SELECT '04', 'Liquidación de Compra', 1, 'SYSTEM', NOW()
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = '04');
 
 INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
-SELECT 'R1', 'Recibo por Honorarios', 1, 'SYSTEM', NOW()
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = 'R1');
+SELECT 'R7', 'Nota de Crédito de Recibos', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = 'R7');
 
 INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
 SELECT '14', 'Recibos Servicios Públicos', 1, 'SYSTEM', NOW()
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = '14');
 
 INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
-SELECT 'VALES', 'Vales', 1, 'SYSTEM', NOW()
-FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = 'VALES');
+SELECT 'VC', 'Vale de Caja', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = 'VC');
+
+INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
+SELECT 'VT', 'Vale de Trabajador', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = 'VT');
+
+INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
+SELECT 'DP', 'Depósito Banco', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = 'DP');
+
+INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
+SELECT 'PV', 'Provisional', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = 'PV');
+
+INSERT INTO rcotiposunat (Codigo, Descripcion, Activo, UsuarioReg, FechaReg)
+SELECT '10', 'Recibo por Arrendamiento', 1, 'SYSTEM', NOW()
+FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM rcotiposunat WHERE Codigo = '10');
 
 -- ============================================================
 -- INSERTS CATÁLOGO — rcomoneda
