@@ -34,7 +34,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends fonts-liberatio
 # RUNTIME
 # =====================================
 
-FROM ghcr.io/sistecsur/dotnet-runtime:8.1
+FROM ghcr.io/sistecsur/dotnet-runtime:10.0
 
 WORKDIR /app
 
