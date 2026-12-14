@@ -34,8 +34,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends fonts-liberatio
 # RUNTIME
 # =====================================
 
-# TODO: reemplazar por ghcr.io/sistecsur/dotnet-runtime:10.0 cuando esté disponible
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM ghcr.io/sistecsur/dotnet-runtime:10
 
 WORKDIR /app
 
