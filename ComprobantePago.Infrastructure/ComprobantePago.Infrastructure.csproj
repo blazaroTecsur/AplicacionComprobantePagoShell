@@ -28,7 +28,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Infor.Infrastructure" Version="1.0.10" />
+    <PackageReference Include="Infor.Infrastructure" Version="1.0.11" />
     <PackageReference Include="Maestro.Abstractions" Version="1.0.10" />
     <PackageReference Include="Seguridad.Abstractions" Version="1.0.8" />
     <PackageReference Include="Seguridad.Infrastructure" Version="1.0.8" />

@@ -27,8 +27,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Infor.Infrastructure" Version="1.0.10" />
-    <PackageReference Include="Maestro.Infrastructure" Version="1.0.7" />
+    <PackageReference Include="Infor.Infrastructure" Version="1.0.11" />
+    <PackageReference Include="Maestro.Infrastructure" Version="1.0.10" />
     <PackageReference Include="Seguridad.Infrastructure" Version="1.0.8" />
   </ItemGroup>
 

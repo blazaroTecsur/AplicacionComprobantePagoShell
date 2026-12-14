@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Infor.Abstractions" Version="1.0.10" />
+    <PackageReference Include="Infor.Abstractions" Version="1.0.11" />
     <PackageReference Include="Seguridad.Abstractions" Version="1.0.8" />
   </ItemGroup>
 
