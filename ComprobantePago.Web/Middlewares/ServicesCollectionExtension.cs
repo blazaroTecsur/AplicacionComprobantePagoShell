@@ -16,6 +16,9 @@ using FluentValidation;
 using Infor.Infrastructure.DependencyInjection;
 using Maestro.Infrastructure.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Seguridad.Infrastructure.DependencyInjection;
 using Seguridad.Infrastructure.Services;
@@ -182,6 +185,17 @@ namespace ComprobantePago.Web.Middlewares
 
             // Infor / Syteline
             services.AddInfor(config);
+
+            // Si no hay Redis configurado (entorno de desarrollo sin Redis),
+            // reemplazar la cache distribuida con una en memoria para evitar
+            // el ArgumentNullException al resolver el token de Infor.
+            var redisConn = config.GetConnectionString("Redis");
+            if (string.IsNullOrEmpty(redisConn))
+            {
+                services.Replace(ServiceDescriptor.Singleton<IDistributedCache>(sp =>
+                    new MemoryDistributedCache(
+                        Options.Create(new MemoryDistributedCacheOptions()))));
+            }
 
             return services;
         }
