@@ -21,7 +21,7 @@ namespace ComprobantePago.Infrastructure.Services
             using var stream = assembly.GetManifestResourceStream(
                 "ComprobantePago.Infrastructure.Resources.LiberationMono-Regular.ttf");
             if (stream is not null)
-                FontManager.RegisterFont(stream);
+                QuestPDF.Infrastructure.FontManager.RegisterFont(stream);
         }
 
         public static byte[] Generar(ComprobanteReporteData d)
