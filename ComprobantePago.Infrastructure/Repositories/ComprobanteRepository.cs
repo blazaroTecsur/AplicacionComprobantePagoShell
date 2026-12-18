@@ -421,9 +421,11 @@ namespace ComprobantePago.Infrastructure.Repositories
             {
                 resultado.Datos = datos;
 
-                // Si el archivo ya fue subido, reutilizar el folio existente
+                // Si el archivo ya fue subido HOY, reutilizar el folio existente
                 var docExistente = await _contexto.DocumentosElectronicos
-                    .FirstOrDefaultAsync(d => d.NombreArchivo == archivo.FileName && d.SubTipo == "XML_SUNAT");
+                    .FirstOrDefaultAsync(d => d.NombreArchivo == archivo.FileName
+                        && d.SubTipo == "XML_SUNAT"
+                        && d.FechaReg >= DateTime.Today);
 
                 if (docExistente != null)
                 {
@@ -918,9 +920,11 @@ namespace ComprobantePago.Infrastructure.Repositories
             {
                 resultado.Datos = datos;
 
-                // Si el XML principal del ZIP ya fue subido, reutilizar el folio existente
+                // Si el XML principal del ZIP ya fue subido HOY, reutilizar el folio existente
                 var docExistente = await _contexto.DocumentosElectronicos
-                    .FirstOrDefaultAsync(d => d.NombreArchivo == entradaXml.Name && d.SubTipo == "XML_SUNAT");
+                    .FirstOrDefaultAsync(d => d.NombreArchivo == entradaXml.Name
+                        && d.SubTipo == "XML_SUNAT"
+                        && d.FechaReg >= DateTime.Today);
 
                 if (docExistente != null)
                 {
