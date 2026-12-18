@@ -14,6 +14,14 @@ namespace ComprobantePago.Infrastructure.Services
         static ComprobantePdfReporteService()
         {
             QuestPDF.Settings.License = LicenseType.Community;
+
+            // Registrar fuente desde recurso embebido para que funcione en cualquier
+            // sistema operativo/contenedor sin depender de fontconfig del SO.
+            var assembly = typeof(ComprobantePdfReporteService).Assembly;
+            using var stream = assembly.GetManifestResourceStream(
+                "ComprobantePago.Infrastructure.Resources.LiberationMono-Regular.ttf");
+            if (stream is not null)
+                FontManager.RegisterFont(stream);
         }
 
         public static byte[] Generar(ComprobanteReporteData d)
