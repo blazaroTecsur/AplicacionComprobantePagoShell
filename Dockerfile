@@ -36,8 +36,10 @@ WORKDIR /app
 
 COPY --from=build /app/publish .
 
+USER root
 RUN apt-get update \
     && apt-get install -y --no-install-recommends fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
+USER app
 
 ENTRYPOINT ["dotnet", "ComprobantePago.Web.dll"]
