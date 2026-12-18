@@ -39,8 +39,5 @@
     <ProjectReference Include="..\ComprobantePago.Domain\ComprobantePago.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <EmbeddedResource Include="Resources\LiberationMono-Regular.ttf" />
-  </ItemGroup>
 
 </Project>
